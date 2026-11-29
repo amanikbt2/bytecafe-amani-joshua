@@ -1,0 +1,469 @@
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members:
+     1. Amani (Driver)   2. Joshua (Navigator)
+   ===================================================================== */
+
+/* These are the colors used in the page. */
+:root {
+  --brown: #6b3e26;
+  --brown-dark: #3f2418;
+  --cream: rgb(253 246 236);
+  --gold: hsl(42 86% 63%);
+  --text: #342820;
+  --radius: 10px;
+}
+
+/* This makes width include padding and border. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* This sets the basic style of the whole page. */
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--cream);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* This makes images fit inside the page. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* This changes the color and font of the headings. */
+h1,
+h2,
+h3 {
+  color: var(--brown);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+
+/* This puts the heading in the center. */
+h2 {
+  margin: 0 0 2rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* This adds a small gold line below the heading. */
+h2::after {
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  border-radius: 999px;
+  background: var(--gold);
+  content: "";
+}
+
+/* These change the color of links in different states. */
+a:link {
+  color: var(--brown);
+}
+
+/* This sets the color for links the visitor has opened before. */
+a:visited {
+  color: #76513c;
+}
+
+/* This changes a link color while the pointer is over it. */
+a:hover {
+  color: var(--brown-dark);
+}
+
+/* This keeps keyboard focus visible on links. */
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* This changes the link color while it is being clicked. */
+a:active {
+  color: #9b3d22;
+}
+
+/* This keeps the header at the top when scrolling. */
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--brown-dark);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+}
+
+/* This puts the logo and café name together. */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* This keeps the brand name white in every link state. */
+.site-header .logo:link,
+.site-header .logo:visited {
+  color: white;
+}
+
+/* This makes the navigation links white. */
+.site-header .nav-list a:link,
+.site-header .nav-list a:visited {
+  color: white;
+  text-decoration: none;
+}
+
+/* This puts the navigation links in one row. */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* This adds space and rounded corners to the links. */
+.nav-list a {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+/* This changes the link color when the mouse is over it. */
+.site-header .nav-list a:hover {
+  background: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* This styles the main welcome section. */
+.hero {
+  padding: 6rem 1.5rem;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown), #a56b36);
+  color: white;
+  text-align: center;
+}
+
+/* This makes the hero heading and text white. */
+.hero h1,
+.hero .tagline {
+  color: white;
+}
+
+/* This changes the size of the main heading. */
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+/* This is the style used for the buttons. */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* This gives the main button a gold color. */
+.btn-primary {
+  background: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* This keeps the primary button text dark in every link state. */
+.btn-primary:link,
+.btn-primary:visited {
+  color: var(--brown-dark);
+}
+
+/* This moves the button slightly up when hovering. */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* This sets the width and spacing of the main sections. */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* This puts the cards in columns depending on screen size. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+/* This sets the style of each card. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid #e4d8cc;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 5px 18px rgb(63 36 24 / 10%);
+}
+
+/* This sets the size of the card images. */
+.card > img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+/* This adds some space below the card heading. */
+.card h3 {
+  margin-bottom: 0.25rem;
+}
+
+/* This puts the price at the bottom of the card. */
+.card .price {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  color: var(--brown);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* This is used to show a new item on the menu. */
+.badge {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.5rem;
+  padding: 0.25rem 0.7rem;
+  transform: rotate(8deg);
+  border-radius: 999px;
+  background: #c83e32;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* This makes the menu table use the full width. */
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+/* This adds space inside the table cells. */
+.menu-table th,
+.menu-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e4d8cc;
+  text-align: left;
+}
+
+/* This gives the table heading a dark background. */
+.menu-table thead {
+  background: var(--brown-dark);
+  color: white;
+}
+
+/* This changes the background of every second row. */
+.menu-table tbody tr:nth-child(even) {
+  background: #f6eadc;
+}
+
+/* This changes the row color when the mouse is over it. */
+.menu-table tbody tr:hover {
+  background: #f1dfc5;
+}
+
+/* This makes the first column text bold. */
+.menu-table tbody td:first-child {
+  font-weight: 700;
+}
+
+/* This puts the last column text on the right. */
+.menu-table th:last-child,
+.menu-table td:last-child {
+  text-align: right;
+}
+
+/* This styles the text below the table. */
+.menu-table caption {
+  padding-top: 0.75rem;
+  caption-side: bottom;
+  color: #66564a;
+  font-style: italic;
+}
+
+/* This changes the numbering style of the event list. */
+.event-list {
+  padding-left: 2rem;
+  list-style-type: upper-roman;
+}
+
+/* This changes the color of the event numbers. */
+.event-list li::marker {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* This changes the feature list to square bullets. */
+.feature-list {
+  padding-left: 1.5rem;
+  list-style-position: inside;
+  list-style-type: square;
+}
+
+/* This adds a dashed line between the feature items. */
+.feature-list li + li {
+  padding-top: 0.5rem;
+  border-top: 1px dashed #cbb8a5;
+}
+
+/* This styles the small tags used in events. */
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #f2dfb5;
+  color: var(--brown-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* This puts the form in two columns. */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.8rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 5px 18px rgb(63 36 24 / 10%);
+}
+
+/* This puts the form labels on the right. */
+.booking-form label {
+  grid-column: 1 / 2;
+  align-self: center;
+  text-align: right;
+}
+
+/* This puts the inputs and button in the second column. */
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+}
+
+/* This sets the style of the form inputs. */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #b9a797;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* This gives the email input a light background. */
+.booking-form input[type="email"] {
+  background: #fffaf1;
+}
+
+/* This shows the input being selected. */
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* This puts the submit button on the left. */
+.booking-form button {
+  justify-self: start;
+}
+
+/* This styles the footer at the bottom of the page. */
+.site-footer {
+  padding: 1.5rem;
+  background: var(--brown-dark);
+  color: white;
+  text-align: center;
+}
+
+/* This removes extra space around footer paragraphs. */
+.site-footer p {
+  margin: 0.25rem;
+}
+
+/* This changes the page layout on smaller screens. */
+@media (max-width: 640px) {
+  /* The header takes less phone space when it returns to normal flow. */
+  .site-header {
+    position: static;
+    flex-direction: column;
+  }
+
+  /* The navigation wraps and centers on the narrow screen. */
+  .nav-list {
+    justify-content: center;
+  }
+
+  /* Smaller hero padding leaves more room for the page content. */
+  .hero {
+    padding: 3.5rem 1rem;
+  }
+
+  /* This puts the form inputs in one column on phones. */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* This makes all form items use the same column. */
+  .booking-form label,
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1;
+  }
+
+  /* This puts the labels on the left on phones. */
+  .booking-form label {
+    margin-bottom: -0.6rem;
+    text-align: left;
+  }
+
+  /* This makes the button use the full width. */
+  .booking-form button {
+    justify-self: stretch;
+  }
+
+  /* This hides the second column of the menu on phones. */
+  .menu-table th:nth-child(2),
+  .menu-table td:nth-child(2) {
+    display: none;
+  }
+}

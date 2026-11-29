@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Part 1 – Three ways to add CSS</title>
+
+  <!-- STEP A: external stylesheet; in Step D it follows the internal rule. -->
+  <!-- STEP B: internal stylesheet appears before the external link for Step D. -->
+  <style>
+    p { color: green; }
+  </style>
+  <link rel="stylesheet" href="css/three-ways.css">
+
+</head>
+<body>
+  <h1>Three Ways to Add CSS</h1>
+
+  <!-- STEP C: the inline declaration overrides stylesheet color for this paragraph. -->
+  <p id="target" style="color: red;">Which colour will I be? Predict first, then test!</p>
+
+  <p>I am an ordinary paragraph. Watch what happens to me in each step.</p>
+</body>
+</html>

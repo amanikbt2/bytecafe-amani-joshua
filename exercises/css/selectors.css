@@ -1,0 +1,41 @@
+/* S1: A type selector matches every paragraph. */
+p { background-color: yellow; }
+
+/* S2: A class selector matches both intro paragraphs. */
+.intro { background-color: yellow; }
+
+/* S3: No other element has both classes. */
+.intro.highlight { background-color: yellow; }
+
+/* S4: The id identifies paragraph P6. */
+#special { background-color: yellow; }
+
+/* S5: The type and class together limit the match to list items. */
+li.highlight { background-color: yellow; }
+
+/* S6: The nested list item is inside a second ul. */
+ul ul li { background-color: yellow; }
+
+/* S7: The paragraph immediately following an h2 is P4. */
+h2 + p { background-color: yellow; }
+
+/* S8: This matches all later sibling paragraphs after an h2. */
+h2 ~ p { background-color: yellow; }
+
+/* S9: The external link starts with https. */
+a[href^="https"] { background-color: yellow; }
+
+/* S10: The PDF link ends with .pdf. */
+a[href$=".pdf"] { background-color: yellow; }
+
+/* S11: The email input is identified by its type attribute. */
+input[type="email"] { background-color: yellow; }
+
+/* S12: The disabled pseudo-class selects the disabled input. */
+input:disabled { background-color: yellow; }
+
+/* S13: Each list's first item matches this pseudo-class. */
+li:first-child { background-color: yellow; }
+
+/* S14: The comma groups both headings and P6. */
+h2, #special { background-color: yellow; }
