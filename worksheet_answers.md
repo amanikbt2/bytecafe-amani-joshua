@@ -196,4 +196,4 @@ We found these problems by reading the HTML and CSS and checking invalid declara
 
 **GitHub repository:** https://github.com/amanikbt2/bytecafe-amani-joshua
 
-**Published website:** Not published yet. Add the GitHub Pages link here after enabling Pages.
+**Published website:** https://amanikbt2.github.io/bytecafe-amani-joshua/
