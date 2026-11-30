@@ -191,8 +191,8 @@ We found these problems by reading the HTML and CSS and checking invalid declara
 
 | Partner | Parts worked on | Contribution | Signature |
 |---|---|---:|---|
-| Amani | Parts 1, 3, 5, 7, 9, 11 | 50% | Amani |
-| Joshua | Parts 2, 4, 6, 8, 10 | 50% | Joshua |
+| Amani | Parts 1, 3, 5, 7, 9, 11 | 50% | __________________ |
+| Joshua | Parts 2, 4, 6, 8, 10 | 50% | __________________ |
 
 **GitHub repository:** https://github.com/amanikbt2/bytecafe-amani-joshua
 
