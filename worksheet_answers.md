@@ -189,10 +189,10 @@ We found these problems by reading the HTML and CSS and checking invalid declara
 
 ## Contribution
 
-| Partner | Parts worked on | Contribution | Signature |
-|---|---|---:|---|
-| Amani | Parts 1, 3, 5, 7, 9, 11 | 50% | __________________ |
-| Joshua | Parts 2, 4, 6, 8, 10 | 50% | __________________ |
+| Partner | Parts worked on | Contribution |
+|---|---|---:|
+| Amani | Parts 1, 3, 5, 7, 9, 11 | 50% |
+| Joshua | Parts 2, 4, 6, 8, 10 | 50% |
 
 **GitHub repository:** https://github.com/amanikbt2/bytecafe-amani-joshua
 
