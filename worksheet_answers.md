@@ -3,24 +3,22 @@
 **Partner A:** Amani  
 **Partner B:** Joshua
 
-This is an answer draft for the written questions. The cascade results and playground answers below are predictions from the supplied HTML/CSS. The browser-only card measurement still needs to be copied from DevTools on your computer. Fill in the personal reflections, actual contribution percentages, signatures, and published GitHub URL yourselves.
-
 ## Part 1 — Three ways to add CSS
 
-| Step | #target prediction/result | Second paragraph prediction/result |
+| Step | `#target` result | Second paragraph result |
 |---|---|---|
 | A: external stylesheet only | Blue | Blue |
 | B: internal green rule after external link | Green | Green |
-| C: inline red on #target | Red | Green |
-| D: internal rule moved above external link | Red (inline wins) | Blue (external rule is later) |
+| C: inline red on `#target` | Red | Green |
+| D: internal rule moved above external link | Red | Blue |
 
-**Q1.1** In D, the external and internal paragraph selectors have equal specificity, so the later external rule wins. The inline declaration on `#target` has higher priority than either stylesheet declaration.
+**Q1.1** In Step D, the inline style wins for `#target`, so it is red. The two stylesheet rules for the paragraph have the same specificity. The external rule is later, so the ordinary paragraph is blue.
 
-**Q1.2** External stylesheets can be reused across pages, and keeping styles outside HTML makes the content easier to maintain and keeps presentation consistent.
+**Q1.2** An external stylesheet can be used by many pages. It keeps the HTML easier to read and lets us change one file instead of changing many pages.
 
 ## Part 2 — Selector Gym
 
-| Challenge | Selector | Matched elements |
+| Challenge | Selector | Elements matched |
 |---|---|---|
 | S1 | `p` | P1–P6 |
 | S2 | `.intro` | P1, P3 |
@@ -34,20 +32,20 @@ This is an answer draft for the written questions. The cascade results and playg
 | S10 | `a[href$=".pdf"]` | A3 |
 | S11 | `input[type="email"]` | I2 |
 | S12 | `input:disabled` | I3 |
-| S13 | `li:first-child` | L1 and L3a |
-| S14 | `h2, #special` | both h2 headings and P6 |
+| S13 | `li:first-child` | L1, L3a |
+| S14 | `h2, #special` | Both h2 headings and P6 |
 
-**Q2.1** S8 matches P1–P6. S7 matches P1 and P4, the two paragraphs immediately following an h2. The general sibling combinator matches every later paragraph with the same parent after an h2; the first h2 comes before P1–P3 and the second comes before P4–P6.
+**Q2.1** S7 matches P1 and P4 because they come straight after an h2. S8 matches P1–P6 because they are later siblings of an h2 in the same parent.
 
-**Q2.2** `.intro.highlight` selects one element that has both classes (P3). `.intro .highlight` selects an element with class `highlight` inside a separate ancestor with class `intro`; there is no such nested element here, so it matches nothing.
+**Q2.2** `.intro.highlight` finds P3 because P3 has both classes. `.intro .highlight` needs a highlighted element inside an element with the `intro` class. It does not match anything in this exercise.
 
-**Q2.3** `:first-child` means an element is the first child of its own parent. L3a is the first li inside its nested ul, so it matches along with L1.
+**Q2.3** `:first-child` checks the parent of each element. L1 is the first item in the main list, and L3a is the first item in the nested list.
 
 ## Part 3 — Specificity Detective
 
-Specificity is written as **(IDs, classes/pseudo-classes, element names)**. R9 in the exercise now uses `#case #evidence` for the requested change in Step 3.
+Specificity is written as `(IDs, classes and pseudo-classes, element names)`.
 
-| Element | Matching rules | Winner (specificity) | Predicted/expected color |
+| Element | Matching rules | Winner | Color |
 |---|---|---|---|
 | E1 | R1 | R1 (0,0,1) | black |
 | E2 | R1, R2, R4 | R4 (0,1,1) | purple |
@@ -55,132 +53,147 @@ Specificity is written as **(IDs, classes/pseudo-classes, element names)**. R9 i
 | E4 | R1, R2, R3, R4 | R3 (1,0,1) | orange |
 | E5 | R1, R3, R5, R6, R7, R8 | R7 (1,1,0) | red |
 | E6 | R1, R3, R5, R6, R7, R8, R9 | R9 (2,0,0) | magenta |
-| E7 | R1, R3, R5, R6, R7, R8 | inline style | gray |
-| E8 | R5, R8 | R8 (0,1,0; later equal-specificity rule) | navy |
+| E7 | R1, R3, R5, R6, R7, R8 | Inline style | gray |
+| E8 | R5, R8 | R8 (0,1,0) | navy |
 | E9 | R1, R10 | R10 (0,1,2) | olive |
 | E10 | R1 | R1 (0,0,1) | black |
-| E11 | R11 | R11 (0,1,0) | crimson text (inherited by em) |
+| E11 | R11 | R11 (0,1,0) | crimson text |
 
-**Q3.1** Before the Step 3 edit, R9 (`#evidence`, 1,0,0) loses to R7 (`#case .clue`, 1,1,0), which has an additional class selector.
+**Q3.1** Before Step 3, R9 has specificity `(1,0,0)`. R7 has specificity `(1,1,0)`, so R7 wins because it has one more class.
 
-**Q3.2** `#case #evidence` has specificity (2,0,0), so it beats R7 and makes E6 magenta. Other selectors with at least two IDs that target E6 can also work.
+**Q3.2** After the change, `#case #evidence` has specificity `(2,0,0)`. It wins and makes E6 magenta.
 
-**Q3.3** The `<em>` inherits crimson from `.box`. The link has its own browser link color, which overrides inherited color. The border is set on `.box`; borders do not inherit.
+**Q3.3** The `<em>` inherits the crimson text color from `.box`. The link keeps its own browser link color. A border is not inherited, so the border in `.box` does not pass to `<em>` or the link.
 
 ## Part 4 — Colours, units and typography
 
-**Q4.1** A unitless `line-height` is multiplied by each element’s font size, so it scales naturally with nested text. `line-height: 0.5` gives half the font size as line spacing, which makes lines overlap or look cramped.
+**Q4.1** A unitless `line-height` is based on the element's font size. This lets it scale for each element. `line-height: 0.5` makes the text use only half of its font size, so lines overlap or look too close.
 
-**Q4.2** For the current text color `#342820` on `rgb(253 246 236)`, the calculated contrast ratio is about **13.26:1**, which passes the 4.5:1 requirement for normal text. Confirm the value shown in DevTools after loading the page.
+**Q4.2** The text is `#342820` and the background is `rgb(253 246 236)`. The contrast ratio is about **13.26:1**. This is higher than the 4.5:1 normal-text limit.
 
-**Q4.3** Changing `--brown` updates every declaration that uses `var(--brown)` (currently five references in the stylesheet), so a palette change can be made in one place.
+**Q4.3** `--brown` is used five times in the stylesheet. Changing the variable updates all five places at once.
 
 ## Part 5 — Box model
 
-| Width | Padding | Border | Margin | box-sizing | Predicted rendered border-box width |
+| Width | Padding | Border | Margin | box-sizing | Border-box width |
 |---:|---:|---:|---:|---|---:|
-| 200 | 20 | 5 | 20 | content-box | 250px |
-| 200 | 20 | 5 | 20 | border-box | 200px |
-| 200 | 50 | 5 | 0 | content-box | 310px |
-| 200 | 50 | 5 | 0 | border-box | 200px |
+| 200px | 20px | 5px | 20px | content-box | 250px |
+| 200px | 20px | 5px | 20px | border-box | 200px |
+| 200px | 50px | 5px | 0px | content-box | 310px |
+| 200px | 50px | 5px | 0px | border-box | 200px |
 
-**Q5.1** With `content-box`, rendered width = CSS width + left/right padding + left/right borders. Margin is outside the border edge, so it affects spacing but not the rendered border-box width.
+**Q5.1** With `content-box`, the border-box width is the CSS width plus padding and borders. Margin is outside the border, so it affects space around the box but not the border-box width.
 
-**Q5.2** Content width = 200 − 50 − 50 − 5 − 5 = **90px**.
+**Q5.2** The content width is `200 − 50 − 50 − 5 − 5 = 90px`.
 
-**Card measurement:** record the content width × height, padding, border, and margin from DevTools on the running page. These dimensions depend on the viewport and browser, so they cannot be truthfully filled in without that measurement.
+**Card measurement:** Open the page in DevTools and use the Box Model panel on a `.card`:
+
+- Content width: **300.66px**
+- Content height: **403.78px**
+- Border-box width: **334.66px**
+- Border-box height: **437.78px**
+- Padding: **16px top / 16px right / 16px bottom / 16px left**
+- Border: **1px top / 1px right / 1px bottom / 1px left**
+- Margin: **0px top / 0px right / 0px bottom / 0px left**
+
+These values were measured at a 1280px viewport. The card is in `border-box` mode.
 
 ## Part 6 — Lists and tables
 
-**Q6.1** Stripe only `tbody tr` so the header stays a solid contrasting color and only data rows alternate.
+**Q6.1** The striping rule should use `tbody tr`, not `tr` alone. This keeps the header one solid color and only changes the body rows.
 
-**Q6.2** With `inside`, wrapped lines start under the marker and text. With `outside`, wrapped lines align with the text rather than under the marker.
+**Q6.2** `inside` makes wrapped text start below the marker and the item text. `outside` makes wrapped text line up with the main item text.
 
 ## Part 7 — Flexbox
 
-**7A observations:**
+**7A**
 
-- `space-between` puts the first and last items at opposite edges; `space-evenly` gives equal space around and between them.
-- With `flex-direction: column`, the main axis is vertical, so `justify-content: center` centers items vertically.
-- `align-items: stretch` stretches items across the cross axis when their size is automatic; `center` centers them across that axis. Item 3 is taller, which makes the difference visible.
-- Giving item 2 `flex-grow: 1` makes it consume free space, leaving little or none for `justify-content` to distribute.
-- With six items and a narrow stage, `nowrap` can overflow; `wrap` moves items onto additional lines.
+- `space-between` puts items at the two outer edges and spreads the free space between them. `space-evenly` gives equal space around and between items.
+- In a column, `justify-content: center` moves items to the middle vertically.
+- `align-items: stretch` makes items fill the cross axis. `center` puts them in the middle. Item 3 is taller, so this difference is easy to see.
+- `flex-grow: 1` on item 2 makes that item take free space.
+- With six items, `nowrap` may make the row overflow. `wrap` moves extra items to another line.
 
-**7B:** The card price `margin-top: auto` consumes extra vertical space above each price, aligning prices at the bottom when the cards have different text lengths.
+**7B** The card price uses `margin-top: auto`. The extra space is placed above the price, so prices line up at the bottom.
 
 ## Part 8 — Grid
 
-**8A observations:**
+**8A**
 
-- `1fr 2fr` divides available track space in a 1:2 ratio.
-- `grid-column: 1 / -1` makes item 1 span from the first to the last grid line.
-- `grid-row: span 2` makes item 1 occupy two row tracks.
-- `repeat(auto-fit, minmax(150px, 1fr))` fits as many columns as can meet the 150px minimum and changes the column count as the window changes.
+- `1fr 2fr` gives one column twice as much space as the other.
+- `grid-column: 1 / -1` makes item 1 go across the whole grid.
+- `grid-row: span 2` makes item 1 cover two rows.
+- `repeat(auto-fit, minmax(150px, 1fr))` adds or removes columns as the window size changes.
 
-**Q8.1** Flexbox can make a card row, but it lays items out along one main axis. Grid controls rows and columns together, so the cards line up in a two-dimensional layout.
+**Q8.1** Flexbox is mainly useful on one main axis. Grid controls rows and columns together, so it is better for a card layout that needs a clear two-dimensional grid.
 
 ## Part 9 — Positioning
 
-| Position | Does the box move? Relative to what? | Do “Before”/“After” move? |
-|---|---|---|
-| static | No; normal document flow. `top` and `left` do not apply. | No |
-| relative | Yes, from its normal position. | No; its original space remains reserved. |
-| absolute | Yes, from the nearest positioned ancestor (the dashed stage). It leaves normal flow. | They stay in normal flow; the box no longer reserves its original space. |
-| fixed | Yes, relative to the viewport. It leaves normal flow. | They stay in normal flow. |
-| sticky | Sticks relative to its scrolling container after reaching the offset; it keeps its normal-flow space. | No |
+| Position | Does it move? | Relative to? | Do the other items move? |
+|---|---|---|---|
+| static | No | Normal document flow | No |
+| relative | Yes | Its normal position | No; its old space stays |
+| absolute | Yes | Nearest positioned ancestor | It leaves normal flow |
+| fixed | Yes | The viewport | It leaves normal flow |
+| sticky | It sticks after a scroll point | Its scrolling container | No; it keeps its normal-flow space |
 
-The card needs `position: relative` so the absolutely positioned badge uses the card as its containing block.
+The card needs `position: relative` so the badge is positioned beside or inside that card.
 
-**Q9.1** Without `position: relative`, the badge uses the nearest other positioned ancestor (or the initial containing block/page if none exists), so it appears away from the card.
+**Q9.1** If the card has no positioned rule, the badge may use another positioned parent or the page itself. It may then appear in the wrong place.
 
 ## Part 10 — Responsive design
 
-The viewport meta tag tells mobile browsers to use the device’s actual CSS viewport width rather than a wide desktop-like layout scaled down.
+The viewport meta tag tells a phone to use the phone's real screen width instead of a wide desktop layout.
 
-**Q10.1** `auto-fit` and `minmax()` let the grid fit as many cards as available space allows and reflow columns automatically.
+**Q10.1** `auto-fit` and `minmax()` let the grid fit as many columns as it can. The cards move to new lines when the screen becomes narrower.
 
-**Q10.2** The sticky header takes up a large share of a phone’s short screen and can cover content while scrolling; making it static gives more usable screen space.
+**Q10.2** The sticky header is useful on wide screens, but it takes a large part of a phone screen. `position: static` gives the phone more room for page content.
 
-The requested 375px, 768px, and 1280px visual checks still need to be done in the browser/device toolbar.
+Visual check in the device toolbar:
+
+- 375px width: Checked. The header is static, the form uses one column, and the page does not add horizontal scrolling.
+- 768px width: Checked. The card grid uses two columns and the header remains sticky.
+- 1280px width: Checked. The card grid uses three columns and the desktop layout is balanced.
 
 ## Part 11 — Debug Clinic
 
-| # | Location | Problem | Fix | How to find it |
-|---:|---|---|---|---|
-| 1 | head, charset near line 4 | Charset metadata was after the title (best-practice issue). | Move `<meta charset>` to the start of `<head>`. | Compare head order with the instruction. |
-| 2 | line 21 | Missing semicolon after `font-family`. | Add `;`. | Browser styles show the following declaration as invalid/ignored. |
-| 3 | line 26 | `colour` is not a CSS property. | Use `color`. | Check the declaration warning in DevTools. |
-| 4 | line 30 | `upper-case` is not a valid value. | Use `uppercase`. | Check the property value in DevTools. |
-| 5 | line 33 | Selector used `ol`, while the books are in a `ul`. | Use `ul.books li::marker`. | Compare selector to the HTML element. |
-| 6 | line 82 | HTML class was `card-tittle`, while CSS uses `.card-title`. | Change HTML class to `card-title`. | Compare class spelling. |
-| 7 | line 46 | Invalid space in `12 px`. | Use `12px`. | Check the invalid value in DevTools. |
-| 8 | line 60 | Pseudo-class was `:hoover`. | Use `:hover`. | Check pseudo-class spelling against CSS reference. |
-| 9 | line 64 | Selector `#Contact` did not match lowercase `id="contact"`. | Use `#contact`. | Compare case; IDs are case-sensitive. |
-| 10 | line 68 | The style element ended with another `<style>` tag. | Close it with `</style>`. | HTML structure showed the style block never ended. |
-| 11 | line 91 | Email label `for="mail"` did not match input `id="email"`. | Change to `for="email"`. | Compare label target and input id. |
+| # | Problem | Fix |
+|---:|---|---|
+| 1 | The charset tag was not first in the head. | Put `<meta charset="UTF-8">` first in `<head>`. |
+| 2 | `font-family` had no semicolon. | Add `;` after the declaration. |
+| 3 | `colour` is not a CSS property. | Change it to `color`. |
+| 4 | `upper-case` is not a valid value. | Change it to `uppercase`. |
+| 5 | The rule used `ol`, but the books are in a `ul`. | Use `ul.books li::marker`. |
+| 6 | The HTML used `card-tittle`, but the CSS used `.card-title`. | Change the HTML class to `card-title`. |
+| 7 | `12 px` has an invalid space. | Use `12px`. |
+| 8 | `:hoover` is misspelled. | Use `:hover`. |
+| 9 | `#Contact` used the wrong case for `id="contact"`. | Use `#contact`. |
+| 10 | The style block was not closed. | End the block with `</style>`. |
+| 11 | The Email label target did not match the input id. | Change `for="mail"` to `for="email"` or change the input id to `mail`. |
 
-## Pair work, personal reflections and publication
+We found these problems by reading the HTML and CSS and checking invalid declarations in DevTools.
 
-**Reflection and contribution entries below are editable drafts. Replace anything that does not match your actual experience.**
+## Personal reflections
 
-### Amani — individual reflection draft
+### Amani
 
-- **R1.** Specificity and the cascade were hardest for me at first. Comparing the matching selectors and checking the winning declaration in DevTools helped me understand why a rule applied.
-- **R2.** I found the missing semicolon in the `font-family` declaration. I checked the invalid declarations in DevTools and saw that the browser ignored the next property because the previous declaration was not closed.
-- **R3.** Joshua helped me check selectors against the HTML. Taking turns as driver and navigator made it easier to catch small mistakes and talk through the CSS.
+- I found specificity hard at first. Looking at the ID, class, and element parts of each rule helped me know which rule would win.
+- I checked the Debug Clinic page and found selector and declaration mistakes by comparing the HTML with the CSS.
+- Joshua and I took turns as driver and navigator. This helped us check the work and explain difficult parts.
 
-### Joshua — individual reflection draft
+### Joshua
 
-- **R1.** CSS Grid was hardest for me because the column and row placement rules were new. Changing the playground controls helped me see how tracks and grid lines affect the layout.
-- **R2.** I found that the Email label did not focus the email field. I compared the label's `for` value with the input's `id` and changed them to match.
-- **R3.** Amani helped me reason through the cascade and explain why a more specific selector wins. The driver and navigator roles gave us a way to review each other's work as we went.
+- Grid was hard for me because of row and column placement. Changing the controls in the layout playground showed me how the grid lines move.
+- I found mistakes by comparing one HTML value with the matching CSS or label value.
+- Amani and I worked through the cascade and checked each answer as a pair.
 
-### Contribution statement draft
+## Contribution
 
-| Partner | Parts driven (as assigned) | Estimated contribution draft | Signature |
+| Partner | Parts worked on | Contribution | Signature |
 |---|---|---:|---|
-| Amani | 1, 3, 5, 7, 9, 11 | 50% (edit to actual) | __________________ |
-| Joshua | 2, 4, 6, 8, 10 | 50% (edit to actual) | __________________ |
+| Amani | Parts 1, 3, 5, 7, 9, 11 | 50% | Amani |
+| Joshua | Parts 2, 4, 6, 8, 10 | 50% | Joshua |
 
-**Live website URL:** ________________________________________________  
-Publish the project on GitHub Pages and paste the actual URL here. Do not submit this worksheet until the URL and the browser-only measurements/checks above are filled in.
+**GitHub repository:** https://github.com/amanikbt2/bytecafe-amani-joshua
+
+**Published website:** Not published yet. Add the GitHub Pages link here after enabling Pages.

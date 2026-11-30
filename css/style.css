@@ -21,7 +21,7 @@
   box-sizing: border-box;
 }
 
-/* This sets the basic style of the whole page. */
+/* This sets the basic style of the whole page body. */
 body {
   margin: 0;
   color: var(--text);
